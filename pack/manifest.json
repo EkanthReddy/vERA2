@@ -1,0 +1,24 @@
+{
+  "name": "vera",
+  "version": "0.3.0",
+  "description": "vERA — proves it, explains it, never goes further. Non-destructive security assessment pack.",
+  "min_jarvis_version": "1.0.4",
+  "agents": [
+    "vera_orchestrator", "vera_mapper", "vera_h_injection", "vera_h_authz",
+    "vera_h_logic", "vera_h_config", "vera_verifier", "vera_explainer"
+  ],
+  "skills": [
+    "vera-web-blackbox-audit", "vera-auth-boundary-review", "vera-business-logic-mapping",
+    "vera-remediation-explain", "vera-retest"
+  ],
+  "roles": {
+    "vera_orchestrator": ["scope_manifest_load", "surface_enumerate"],
+    "vera_mapper": ["surface_enumerate"],
+    "vera_h_injection": ["confirm_injection_susceptibility", "confirm_path_traversal", "confirm_reflection"],
+    "vera_h_authz": ["confirm_authz_boundary"],
+    "vera_h_logic": ["confirm_authz_boundary", "confirm_header_config"],
+    "vera_h_config": ["confirm_header_config"],
+    "vera_verifier": ["independent_retest"],
+    "vera_explainer": []
+  }
+}

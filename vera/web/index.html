@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'">
+  <title>vERA Console</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header><h1>vERA Console — <span id="version">…</span></h1><p class="tag">Proves it. Explains it. Never weaponizes it.</p></header>
+
+  <section id="login">
+    <h2>Operator token</h2>
+    <p>Issue one with <code>vera token issue --role operator</code>. It is kept in this browser's localStorage only.</p>
+    <input id="token" type="password" autocomplete="off" placeholder="operator token">
+    <button id="save-token">Use token</button> <button id="forget-token">Forget</button>
+    <span id="login-status"></span>
+  </section>
+
+  <section id="new-assessment">
+    <h2>New assessment</h2>
+    <form id="assess-form">
+      <label>Target <input name="target" placeholder="http://127.0.0.1:5005" required></label>
+      <label>Scope path <input name="scope_path" value="vera.scope.json"></label>
+      <label>Mode <select name="mode"><option>allowlist</option><option>interactive</option></select></label>
+      <label>Engine <select name="engine"><option>openjarvis</option><option>scripted</option></select></label>
+      <button type="submit">Start</button> <span id="assess-status"></span>
+    </form>
+  </section>
+
+  <section id="runs">
+    <h2>Runs <button id="refresh">Refresh</button></h2>
+    <table id="run-table"><thead><tr><th>Run</th><th>Target</th><th>Date</th><th>Status</th><th>Findings</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section id="detail" hidden>
+    <h2>Run <span id="detail-id" class="mono"></span></h2>
+    <dl id="meta"></dl>
+    <div id="actions"></div>
+    <div id="confirms"></div>
+    <h3>Live trace</h3>
+    <pre id="trace"></pre>
+    <h3>Findings</h3>
+    <table id="finding-table"><thead><tr><th>ID</th><th>Title</th><th>Severity</th><th>Status</th><th>Endpoint</th><th></th></tr></thead><tbody></tbody></table>
+    <h3>Coverage</h3>
+    <div id="coverage"></div>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

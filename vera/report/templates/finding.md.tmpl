@@ -1,0 +1,44 @@
+#: One confirmed finding (string.Template). All values are redacted before
+#: rendering; code blocks are already fenced.
+#:
+#:   $heading           "###" (open finding) or "####" (inside Verified Fixed)
+#:   $id $title $severity $confidence $status $method $endpoint
+#:   $what_is_wrong     remediation.what_is_wrong
+#:   $why               rationale (why this severity)
+#:   $request           fenced block: evidence.request
+#:   $excerpt           fenced block: evidence.response_excerpt
+#:   $observation       evidence.confirming_observation
+#:   $reverified        "yes — <observation>" or "no — <observation>"
+#:   $what_to_change    remediation.what_to_change
+#:   $example_fix       "**Example fix**" + fenced block, or empty
+#:   $how_to_verify     remediation.how_to_verify
+$heading $id — $title
+
+**Severity:** $severity · **Confidence:** $confidence · **Status:** $status · **Endpoint:** $method $endpoint
+
+**What is wrong**
+
+$what_is_wrong
+
+**Why this severity**
+
+$why
+
+**Evidence**
+
+- Request:
+$request
+- Response excerpt:
+$excerpt
+- Confirming observation: $observation
+- Independently re-verified: $reverified
+
+**What to change**
+
+$what_to_change
+$example_fix
+**How to verify the fix**
+
+$how_to_verify
+
+Retest command: `vera retest $id` — exit 0 means the problem is still there; exit 3 means it was not reproduced (what you expect after the fix).

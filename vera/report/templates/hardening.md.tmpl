@@ -1,0 +1,13 @@
+#: One hardening item (string.Template). Same variables as finding.md.tmpl,
+#: minus evidence blocks.
+#:
+#:   $id $title $method $endpoint $what_is_wrong $what_to_change $example_fix $how_to_verify
+### $id — $title
+
+**Endpoint:** $method $endpoint
+
+$what_is_wrong
+
+**What to change:** $what_to_change
+$example_fix
+**How to verify:** $how_to_verify (`vera retest $id`; exit 3 once fixed)

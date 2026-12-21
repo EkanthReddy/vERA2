@@ -1,0 +1,45 @@
+# vERA configuration for OpenJarvis — copy into your OpenJarvis config.toml
+# (or let `vera pack install` merge the [tools.mcp] servers for you).
+
+[intelligence]
+default_model = "qwen3:8b"
+temperature = 0.2
+
+[agent]
+default_agent = "vera_orchestrator"
+tools = "scope_manifest_load,surface_enumerate"
+context_from_memory = true
+
+# One MCP server per vERA agent. Each endpoint lists only that agent's tools,
+# and needs a bearer token issued for that agent:
+#     vera token issue --role vera_h_injection     -> prints VERA_TOKEN_H_INJECTION=...
+# Tokens are never written here: `token_env` names the environment variable
+# that holds it. OpenJarvis 1.0.4 itself reads only a literal "token", so
+# launch it through `vera jarvis ...`, which fills each token from token_env
+# in memory. vera_explainer has no tools and therefore no endpoint.
+[tools.mcp]
+enabled = true
+servers = '''
+[
+  {"name": "vera-orchestrator", "url": "http://127.0.0.1:8765/mcp/vera_orchestrator", "token_env": "VERA_TOKEN_ORCHESTRATOR"},
+  {"name": "vera-mapper",       "url": "http://127.0.0.1:8765/mcp/vera_mapper",       "token_env": "VERA_TOKEN_MAPPER"},
+  {"name": "vera-h-injection",  "url": "http://127.0.0.1:8765/mcp/vera_h_injection",  "token_env": "VERA_TOKEN_H_INJECTION"},
+  {"name": "vera-h-authz",      "url": "http://127.0.0.1:8765/mcp/vera_h_authz",      "token_env": "VERA_TOKEN_H_AUTHZ"},
+  {"name": "vera-h-logic",      "url": "http://127.0.0.1:8765/mcp/vera_h_logic",      "token_env": "VERA_TOKEN_H_LOGIC"},
+  {"name": "vera-h-config",     "url": "http://127.0.0.1:8765/mcp/vera_h_config",     "token_env": "VERA_TOKEN_H_CONFIG"},
+  {"name": "vera-verifier",     "url": "http://127.0.0.1:8765/mcp/vera_verifier",     "token_env": "VERA_TOKEN_VERIFIER"}
+]
+'''
+
+[vera]
+scope_manifest = "vera.scope.json"
+mode = "interactive"
+report_dir = "./vera-reports"
+probe_port = 8765
+audit_path = "./vera-audit/trace.jsonl"
+audit_head_path = "./vera-audit/trace.head.json"
+tokens_file = "~/.vera/tokens.json"
+
+[permissions]
+mode = "interactive"
+allowlist = []

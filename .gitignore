@@ -1,0 +1,19 @@
+# environments / installed packages
+.venv
+venv
+# build output and caches
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+# run output (findings, audit chains, reports)
+vera-reports/
+vera-audit/
+# secrets: keys, tokens, env files
+.env
+*.env
+keys.json
+tokens.json
+examples/demo-vuln-app/demo-keys.env

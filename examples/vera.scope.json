@@ -1,0 +1,13 @@
+{
+  "target": "http://127.0.0.1:5005",
+  "hostnames": ["127.0.0.1"],
+  "allowed_paths": ["/**"],
+  "excluded_paths": ["/logout", "/admin/delete/**"],
+  "allowed_write_routes": [],
+  "auth": null,
+  "rate_limit_rps": 2.0,
+  "max_requests": 2000,
+  "consent_ack": true,
+  "operator": "Example Operator",
+  "created_at": "2026-12-20T00:00:00Z"
+}

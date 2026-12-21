@@ -1,0 +1,44 @@
+#: vERA report skeleton (string.Template). Lines starting with "#:" are
+#: documentation and are removed before rendering. Section order is fixed:
+#: Summary, Coverage Ledger, Confirmed Findings, Finding Details, Hardening,
+#: Appendix. Edit wording freely; keep the $placeholders.
+#:
+#:   $target            scope target URL
+#:   $date              assessment date (UTC)
+#:   $generated_at      when this file was rendered (excluded from comparisons)
+#:   $summary           bullet list built from the report header
+#:   $ledger            coverage ledger bullets and blocked table
+#:   $confirmed_table   table of confirmed findings (never Hardening)
+#:   $details           one finding.md.tmpl block per open confirmed finding, then
+#:                      "### Verified Fixed" with each fixed finding (if any)
+#:   $hardening         hardening table + one hardening.md.tmpl block per item
+#:   $appendix          unverified candidates table (or "None.")
+# vERA Assessment Report
+
+$target — $date
+
+_Generated at ${generated_at}_
+
+## Summary
+
+$summary
+
+## Coverage Ledger
+
+$ledger
+
+## Confirmed Findings
+
+$confirmed_table
+
+## Finding Details
+
+$details
+
+## Hardening Recommendations
+
+$hardening
+
+## Appendix — Unverified Candidates
+
+$appendix

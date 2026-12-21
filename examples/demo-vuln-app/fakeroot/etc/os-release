@@ -1,0 +1,4 @@
+NAME="vERA Demo Linux"
+ID=vera-demo
+VERSION_ID="0.4"
+PRETTY_NAME="vERA Demo Linux 0.4 (fake file inside the demo app's fake root)"
