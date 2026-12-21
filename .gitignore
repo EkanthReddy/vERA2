@@ -16,4 +16,5 @@ vera-audit/
 *.env
 keys.json
 tokens.json
-examples/demo-vuln-app/demo-keys.env
+# ...except the demo keys, published on purpose (protect only the demo app's fake cookies)
+!examples/demo-vuln-app/demo-keys.env
